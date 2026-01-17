@@ -1,0 +1,14 @@
+local player = game.Players.LocalPlayer
+
+-- The message inside the brackets is what shows up on the gray kick screen
+local message = [[
+Your account has been deleted.
+
+Reason: Multiple violations of the Terms of Use.
+Offense: Engaging in suspicious activity and potential exploitation.
+
+Your account will not be restored.
+]]
+
+-- This triggers the kick instantly
+player:Kick(message)
