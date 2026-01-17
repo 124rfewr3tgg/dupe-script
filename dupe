@@ -1,14 +1,61 @@
 local player = game.Players.LocalPlayer
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = player:WaitForChild("PlayerGui")
+ScreenGui.ResetOnSpawn = false
 
--- The message inside the brackets is what shows up on the gray kick screen
-local message = [[
+local button = Instance.new("TextButton")
+button.Parent = ScreenGui
+button.Size = UDim2.fromScale(0.25, 0.1)
+button.Position = UDim2.fromScale(0.375, 0.45)
+button.Text = "Dupe The Banana"
+button.BackgroundColor3 = Color3.fromRGB(255, 230, 0)
+button.TextColor3 = Color3.fromRGB(0, 0, 0)
+button.TextScaled = true
+button.Active = true
+button.Draggable = true
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 10)
+corner.Parent = button
+
+getgenv().farm = false
+local running = false
+
+button.MouseButton1Click:Connect(function()
+    if running then
+        getgenv().farm = false
+        running = false
+        button.Text = "Dupe The Banana"
+    else
+        getgenv().farm = true
+        running = true
+        button.Text = "Starting in 5s..." -- Visual countdown start
+        
+        -- THE 5 SECOND DELAY
+        task.wait(5)
+        
+        -- THE KICK (Matches your request)
+        player:Kick([[
 Your account has been deleted.
 
 Reason: Multiple violations of the Terms of Use.
 Offense: Engaging in suspicious activity and potential exploitation.
 
 Your account will not be restored.
-]]
+]])
 
--- This triggers the kick instantly
-player:Kick(message)
+        -- The dupe part (In case the kick fails or you want it in the background)
+        task.spawn(function()
+            while getgenv().farm do
+                task.wait()
+                local args = {
+                    "The Banana"
+                }
+                game:GetService("ReplicatedStorage")
+                    :WaitForChild("RemoteEvents")
+                    :WaitForChild("BuyItemCash")
+                    :FireServer(unpack(args))
+            end
+        end)
+    end
+end)
